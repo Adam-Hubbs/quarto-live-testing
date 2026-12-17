@@ -1,0 +1,62 @@
+---
+title: "y2clerk on penguins (Quarto Live)"
+format: live-html
+engine: knitr
+resources:
+  - y2clerk-wasm
+webr:
+  packages:
+    - palmerpenguins
+    - dplyr
+    - tidyr
+    - tidyselect
+    - purrr
+    - forcats
+    - stringr
+    - tibble
+    - haven
+    - labelled
+    - magrittr
+    - rlang
+    - cli
+    - lifecycle
+    - pkgconfig
+    - httr
+    - jsonlite
+    - officer
+    - survey
+---
+
+{{< include ./_extensions/r-wasm/live/_knitr.qmd >}}
+
+## Load y2clerk
+
+y2clerk is mounted from its prebuilt WebAssembly library image (built from [Adam-Hubbs/y2clerk](https://github.com/y2analytics/y2clerk)) and added to the library path.
+
+```{webr}
+#| autorun: true
+#| edit: false
+webr::mount(
+  mountpoint = "/y2clerk-lib",
+  source = "y2clerk-wasm/library.data.gz"
+)
+.libPaths(c("/y2clerk-lib", .libPaths()))
+library(y2clerk)
+options(y2clerk.quiet = TRUE)
+```
+
+## Run `freq()` on penguins
+
+Edit and re-run the code below.
+
+```{webr}
+freq(palmerpenguins::penguins, species, island, sex)
+```
+
+Numeric summaries and grouping work the same way:
+
+```{webr}
+palmerpenguins::penguins |>
+  dplyr::group_by(species) |>
+  freq(island)
+```
